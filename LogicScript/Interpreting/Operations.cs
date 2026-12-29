@@ -46,7 +46,7 @@ namespace LogicScript.Interpreting
             if (shift < 0 || shift >= value.Length)
                 throw new Exception($"Index {shift} out of bounds for {value.Length} bits");
 
-            var mask = (1UL << length) - 1;
+            var mask = BitsValue.MaskOf(length);
 
             return new BitsValue((value >> shift) & mask, length);
         }

@@ -606,7 +606,7 @@ namespace LogicScript.Compiling
             }
             Emitter.UnsignedShiftRight();
 
-            EmitConstant((1UL << expr.Length) - 1, operandType);
+            EmitConstant(BitsValue.MaskOf(expr.Length), operandType);
             Emitter.And();
 
             return expr.ResultType;
@@ -799,7 +799,7 @@ namespace LogicScript.Compiling
 
         private Integer Compile(TruncateExpression expr)
         {
-            ulong mask = (1UL << expr.BitSize) - 1;
+            ulong mask = BitsValue.MaskOf(expr.BitSize);
 
             var operandType = Compile(expr.Operand);
             EmitConstant(mask, operandType);
@@ -874,7 +874,7 @@ namespace LogicScript.Compiling
 
         private Result EmitAllOnes(int length)
         {
-            EmitConstant((1UL << length) - 1);
+            EmitConstant(BitsValue.MaskOf(length));
             Emitter.CompareEqual(); // TODO: this is an int32
             return Result.Empty;
         }

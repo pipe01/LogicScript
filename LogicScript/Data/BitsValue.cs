@@ -86,7 +86,9 @@ namespace LogicScript.Data
             }
         }
 
-        private ulong OneMask => (1UL << Length) - 1;
+        private ulong OneMask => MaskOf(Length);
+
+        internal static ulong MaskOf(int length) => length >= BitSize ? ulong.MaxValue : (1UL << length) - 1;
 
         /// <summary>
         /// A new array containing each of the bits in this value, starting from the least significant one.
@@ -237,7 +239,7 @@ namespace LogicScript.Data
             if (size < 0 || start + size > Length)
                 throw new ArgumentOutOfRangeException(nameof(size));
 
-            return new BitsValue((Number >> start) & ((1UL << size) - 1), size);
+            return new BitsValue((Number >> start) & MaskOf(size), size);
         }
 
         /// <inheritdoc/>
@@ -252,7 +254,7 @@ namespace LogicScript.Data
             if (newLength > Length)
                 return new BitsValue(Number, newLength);
             else if (newLength < Length)
-                return new BitsValue(Number & ((1ul << newLength) - 1), newLength);
+                return new BitsValue(Number & MaskOf(newLength), newLength);
 
             return this;
         }

@@ -151,6 +151,18 @@ namespace LogicScript.Tests
         }
 
         [Test]
+        [TestCase("0xFFFFFFFFFFFFFFFF{0,64}", 0xFFFFFFFFFFFFFFFF)]
+        [TestCase("0xFEDCBA9876543210{0,64}", 0xFEDCBA9876543210)]
+        [TestCase("0xFEDCBA9876543210{<0,64}", 0xFEDCBA9876543210)]
+        [TestCase("(0xFEDCBA9876543210)'64", 0xFEDCBA9876543210)]
+        [TestCase("allOnes(0xFFFFFFFFFFFFFFFF)", 1UL)]
+        [TestCase("allOnes(0xFFFFFFFFFFFFFFFE)", 0UL)]
+        public void FullWidthMasks(string expr, ulong result)
+        {
+            AssertExpression(expr, result);
+        }
+
+        [Test]
         public void PrintNegativeNumberIsNotNegative()
         {
             Run(@"
