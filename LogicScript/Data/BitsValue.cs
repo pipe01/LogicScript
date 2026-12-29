@@ -36,8 +36,8 @@ namespace LogicScript.Data
         {
             get
             {
-#if NETCOREAPP3_1
-                return BitOperations.PopCount(Number);
+#if NETCOREAPP3_0_OR_GREATER || NET5_0_OR_GREATER
+                return System.Numerics.BitOperations.PopCount(Number);
 #else
                 const ulong m1 = 0x5555555555555555;
                 const ulong m2 = 0x3333333333333333;
