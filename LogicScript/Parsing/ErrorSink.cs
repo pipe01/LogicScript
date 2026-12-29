@@ -7,48 +7,214 @@ using System.Linq;
 
 namespace LogicScript.Parsing
 {
+    /// <summary>
+    /// The values that <see cref="Error.Code"/> can have.
+    /// </summary>
     public static class ErrorCodes
     {
+        /// <summary>
+        /// A port's vector length is zero.
+        /// </summary>
         public const int VectorLengthGreaterZero = 1;
+
+        /// <summary>
+        /// A constant or port uses a name that is already taken by a constant.
+        /// </summary>
         public const int DuplicateConstant = 2;
+
+        /// <summary>
+        /// A constant's value is not a constant expression.
+        /// </summary>
         public const int ConstValueRequired = 3;
+
+        /// <summary>
+        /// A <c>when</c> block has no condition.
+        /// </summary>
         public const int WhenConditionMissing = 4;
+
+        /// <summary>
+        /// An <c>assign</c> block does not contain an assignment.
+        /// </summary>
         public const int AssignmentRequired = 5;
+
+        /// <summary>
+        /// A function does not return a value.
+        /// </summary>
         public const int FunctionReturnRequired = 6;
+
+        /// <summary>
+        /// A port declaration has no name.
+        /// </summary>
         public const int PortNameMissing = 7;
+
+        /// <summary>
+        /// A port uses a name that is already taken by another port.
+        /// </summary>
         public const int DuplicateDeclaration = 8;
+
+        /// <summary>
+        /// There is already a function with the same name.
+        /// </summary>
         public const int FunctionAlreadyDefined = 9;
+
+        /// <summary>
+        /// The target of an assignment cannot be written to, e.g. an input.
+        /// </summary>
         public const int AssignmentTargetNotWritable = 10;
+
+        /// <summary>
+        /// A loop never ends. This is reported as a warning.
+        /// </summary>
         public const int InfiniteLoop = 11;
+
+        /// <summary>
+        /// A local is declared with neither a size nor an initial value.
+        /// </summary>
         public const int LocalSizeOrValueRequired = 12;
+
+        /// <summary>
+        /// There is already a local with the same name in the same block.
+        /// </summary>
         public const int DuplicateLocal = 13;
+
+        /// <summary>
+        /// A <c>break</c> statement is used outside of a loop.
+        /// </summary>
         public const int BreakOutsideLoop = 14;
+
+        /// <summary>
+        /// A <c>return</c> statement is used outside of a function.
+        /// </summary>
         public const int ReturnOutsideFunction = 15;
+
+        /// <summary>
+        /// A <c>return</c> statement has no value.
+        /// </summary>
         public const int ReturnValueMissing = 16;
+
+        /// <summary>
+        /// An expression has more bits than its target can hold, or a bit size is outside of the allowed range.
+        /// </summary>
         public const int ExpressionTooLarge = 17;
+
+        /// <summary>
+        /// A constant expression references something other than a constant.
+        /// </summary>
         public const int ConstantReferenceRequired = 18;
+
+        /// <summary>
+        /// An expression references a port that cannot be read from, e.g. an output.
+        /// </summary>
         public const int ExpressionReferenceNotReadable = 19;
+
+        /// <summary>
+        /// A slice has no offset.
+        /// </summary>
         public const int IndexerOffsetMissing = 20;
+
+        /// <summary>
+        /// A slice has a length of zero.
+        /// </summary>
         public const int SliceLengthZero = 21;
+
+        /// <summary>
+        /// A slice starts past the end of its operand.
+        /// </summary>
         public const int SliceOffsetOutOfBounds = 22;
+
+        /// <summary>
+        /// A slice ends past the end of its operand, or a port that is not a vector is being indexed.
+        /// </summary>
         public const int SliceOutOfBounds = 23;
+
+        /// <summary>
+        /// A built-in function is called without an operand.
+        /// </summary>
         public const int OperandRequired = 24;
+
+        /// <summary>
+        /// A built-in function that takes a single parameter is called with more than one.
+        /// </summary>
         public const int SingleParameterRequired = 25;
+
+        /// <summary>
+        /// The operator is not implemented yet.
+        /// </summary>
         public const int OperatorNotImplemented = 26;
+
+        /// <summary>
+        /// The function being called does not exist.
+        /// </summary>
         public const int FunctionNotFound = 27;
+
+        /// <summary>
+        /// A function is called with the wrong number of arguments.
+        /// </summary>
         public const int FunctionArgumentCountMismatch = 28;
+
+        /// <summary>
+        /// There is no port with the given name.
+        /// </summary>
         public const int UnknownPort = 29;
+
+        /// <summary>
+        /// A vector port is used without an index.
+        /// </summary>
         public const int VectoredPortRequiresIndex = 30;
+
+        /// <summary>
+        /// The local being referenced has not been declared.
+        /// </summary>
         public const int LocalNotDeclared = 31;
+
+        /// <summary>
+        /// A test case step sets an input or register that does not exist.
+        /// </summary>
         public const int UnknownInputPort = 32;
+
+        /// <summary>
+        /// A test case step checks an output or register that does not exist.
+        /// </summary>
         public const int UnknownOutputPort = 33;
+
+        /// <summary>
+        /// A test case step has fewer values than the port's vector length.
+        /// </summary>
         public const int PortVectorTooShort = 34;
+
+        /// <summary>
+        /// A test case step has more values than the port's vector can hold.
+        /// </summary>
         public const int PortVectorTooLong = 35;
+
+        /// <summary>
+        /// A value in a test case step has more bits than its port.
+        /// </summary>
         public const int PortValueTooLarge = 36;
+
+        /// <summary>
+        /// The first step in a test case is a repetition, so there is no previous step to repeat.
+        /// </summary>
         public const int FirstStepCannotRepeat = 37;
+
+        /// <summary>
+        /// A test case step does not declare its outputs.
+        /// </summary>
         public const int OutputsMissing = 38;
+
+        /// <summary>
+        /// A port in a test case step has no value.
+        /// </summary>
         public const int PortValueMissing = 39;
+
+        /// <summary>
+        /// A test case step contains the same port more than once.
+        /// </summary>
         public const int DuplicatePort = 40;
+
+        /// <summary>
+        /// An input, output or register is declared after a code block.
+        /// </summary>
         public const int WrongIODeclarationOrder = 41;
     }
 

@@ -4,11 +4,27 @@ using System.Text;
 
 namespace LogicScript.Parsing
 {
+    /// <summary>
+    /// A section of a source file.
+    /// </summary>
     public readonly struct SourceSpan : IEquatable<SourceSpan>, IComparable<SourceSpan>
     {
+        /// <summary>
+        /// The location of the first character.
+        /// </summary>
         public SourceLocation Start { get; }
+
+        /// <summary>
+        /// The location right after the last character.
+        /// </summary>
         public SourceLocation End { get; }
 
+        /// <summary>
+        /// Creates a span between two locations, which will be swapped if they are in the wrong order.
+        /// </summary>
+        /// <param name="start">The location of the first character.</param>
+        /// <param name="end">The location right after the last character.</param>
+        /// <exception cref="ArgumentException">The locations are in different files.</exception>
         public SourceSpan(SourceLocation start, SourceLocation end)
         {
             if (start.FileName != end.FileName)
@@ -37,6 +53,11 @@ namespace LogicScript.Parsing
         {
         }
 
+        /// <summary>
+        /// Returns whether a location is inside of this span. Both the start and end locations are considered to be inside.
+        /// </summary>
+        /// <param name="loc">The location to check.</param>
+        /// <param name="sameFile">Whether the location must also be in the same file as this span.</param>
         public bool Contains(SourceLocation loc, bool sameFile = true)
         {
             if (sameFile && loc.FileName != Start.FileName)
@@ -54,14 +75,29 @@ namespace LogicScript.Parsing
             return true;
         }
 
+        /// <summary>
+        /// Returns the span as <c>file:line:column to line:column</c>.
+        /// </summary>
         public override string ToString() => $"{Start.FileName}:{Start} to {End}";
 
+        /// <summary>
+        /// Returns whether <paramref name="obj"/> is a span with the same start and end, regardless of its file.
+        /// </summary>
         public override bool Equals(object? obj) => obj is SourceSpan other && Equals(other);
 
+        /// <summary>
+        /// Returns whether another span has the same start and end, regardless of its file.
+        /// </summary>
         public bool Equals(SourceSpan other) => other.Start.Equals(Start) && other.End.Equals(End);
 
+        /// <inheritdoc/>
         public override int GetHashCode() => HashCode.Combine(Start, End);
 
+        /// <summary>
+        /// Extracts the text that this span covers.
+        /// </summary>
+        /// <param name="source">The full source code of the file that this span belongs to.</param>
+        /// <exception cref="ArgumentOutOfRangeException">The span is outside of the source code.</exception>
         public string GetText(string source)
         {
             if (Start.FileName != End.FileName)
@@ -91,6 +127,9 @@ namespace LogicScript.Parsing
             }
         }
 
+        /// <summary>
+        /// Compares two spans by file name, then by start location and then by end location.
+        /// </summary>
         public int CompareTo(SourceSpan other)
         {
             int fileComparison = string.Compare(Start.FileName, other.Start.FileName, StringComparison.Ordinal);

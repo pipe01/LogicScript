@@ -2,7 +2,7 @@
 
 namespace LogicScript.Parsing
 {
-    public class ParseException : Exception
+    internal class ParseException : Exception
     {
         public SourceSpan Span { get; }
 

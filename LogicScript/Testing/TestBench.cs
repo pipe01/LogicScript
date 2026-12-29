@@ -8,11 +8,21 @@ using LogicScript.Testing.Results;
 
 namespace LogicScript.Testing
 {
+    /// <summary>
+    /// A collection of test cases that is declared separately from the script that it tests.
+    /// </summary>
     public class TestBench
     {
         private readonly IList<TestCase> Cases;
 
+        /// <summary>
+        /// The number of test cases.
+        /// </summary>
         public int CaseCount => Cases.Count;
+
+        /// <summary>
+        /// The name of each test case, or null for those that don't have one.
+        /// </summary>
         public IReadOnlyCollection<string?> CaseNames => Cases.Select(o => o.Name).ToArray();
 
         internal TestBench(IList<TestCase> cases)
@@ -20,6 +30,12 @@ namespace LogicScript.Testing
             this.Cases = cases;
         }
 
+        /// <summary>
+        /// Runs all of the test cases in order, each on a new instance of a script.
+        /// </summary>
+        /// <param name="script">The script to test.</param>
+        /// <param name="debugger">The debugger to use, or null to run without one.</param>
+        /// <returns>The result of each test case, as they finish running.</returns>
         public async IAsyncEnumerable<CaseResult> Run(Script script, IDebugger? debugger)
         {
             var machine = new TestingMachine(script.RegisteredInputLength, script.RegisteredOutputLength);
@@ -38,6 +54,11 @@ namespace LogicScript.Testing
             }
         }
 
+        /// <summary>
+        /// Parses a test bench.
+        /// </summary>
+        /// <param name="source">The test bench's source code.</param>
+        /// <returns>The parsed test bench and the errors that were found.</returns>
         public static (TestBench? Bench, IReadOnlyList<Error> Errors) Parse(string source)
         {
             var errors = new ErrorSink();

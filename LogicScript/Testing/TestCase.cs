@@ -11,13 +11,28 @@ using LogicScript.Compiling;
 
 namespace LogicScript.Testing
 {
+    /// <summary>
+    /// A list of steps used to test a script.
+    /// </summary>
+    /// <param name="Index">The position of the test case in its script, starting from 0.</param>
+    /// <param name="Name">The name of the test case, or null if it does not have one.</param>
+    /// <param name="Steps">The steps to run, in order.</param>
+    /// <param name="Span">The location of the test case in the source code.</param>
     public readonly record struct TestCase(int Index, string? Name, IReadOnlyList<CaseStep> Steps, SourceSpan Span) : ICodeNode
     {
+        /// <inheritdoc/>
         public IEnumerable<ICodeNode> GetChildren()
         {
             return Steps;
         }
 
+        /// <summary>
+        /// Runs the test case on a new instance of a script, stopping at the first step that fails.
+        /// </summary>
+        /// <param name="script">The script to test.</param>
+        /// <param name="debugger">The debugger to use, or null to run without one.</param>
+        /// <param name="cancellationToken">Currently unused.</param>
+        /// <exception cref="ArgumentException">The test case uses a port that does not exist in the script.</exception>
         public async Task<CaseResult> Run(Script script, IDebugger? debugger = null, CancellationToken cancellationToken = default)
         {
             var machine = new TestingMachine(script.RegisteredInputLength, script.RegisteredOutputLength);

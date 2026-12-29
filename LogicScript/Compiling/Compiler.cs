@@ -13,12 +13,25 @@ using System.Runtime.Loader;
 
 namespace LogicScript.Compiling
 {
+    /// <summary>
+    /// Optimizations that can be applied when compiling a script.
+    /// </summary>
     [Flags]
     public enum Optimizations
     {
+        /// <summary>
+        /// Evaluates constant expressions at compile time and emits their value instead of the code that computes them.
+        /// </summary>
         ConstantFolding = 1 << 0,
 
+        /// <summary>
+        /// Enables every available optimization.
+        /// </summary>
         All = ConstantFolding,
+
+        /// <summary>
+        /// Disables all optimizations.
+        /// </summary>
         None = 0,
     }
 
