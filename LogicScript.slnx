@@ -1,0 +1,23 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/lib/" />
+  <Folder Name="/lib/Sigil/" />
+  <Folder Name="/lib/Sigil/src/">
+    <Project Path="lib/Sigil/src/Sigil/Sigil.csproj" />
+  </Folder>
+  <Project Path="LogicScript.Benchmarks/LogicScript.Benchmarks.csproj" />
+  <Project Path="LogicScript.DX.CLI/LogicScript.DX.CLI.csproj" />
+  <Project Path="LogicScript.DX.DAP/LogicScript.DX.DAP.csproj" />
+  <Project Path="LogicScript.DX.LSP/LogicScript.DX.LSP.csproj" />
+  <Project Path="LogicScript.Tests/LogicScript.Tests.csproj" />
+  <Project Path="LogicScript/LogicScript.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Tester/Tester.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+</Solution>
