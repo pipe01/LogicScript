@@ -269,10 +269,10 @@ namespace LogicScript.Data
             int count = 0;
             while (x != 0)
             {
-                x &= x - 1;
+                x >>= 1;
                 count++;
             }
-            return 64 - count;
+            return count;
 #endif
         }
 
