@@ -31,7 +31,7 @@ namespace LogicScript.Testing
         /// </summary>
         /// <param name="script">The script to test.</param>
         /// <param name="debugger">The debugger to use, or null to run without one.</param>
-        /// <param name="cancellationToken">Currently unused.</param>
+        /// <param name="cancellationToken">The run will be stopped if this cancellation token is cancelled.</param>
         /// <exception cref="ArgumentException">The test case uses a port that does not exist in the script.</exception>
         public async Task<CaseResult> Run(Script script, IDebugger? debugger = null, CancellationToken cancellationToken = default)
         {
@@ -40,13 +40,16 @@ namespace LogicScript.Testing
             if (debugger != null)
                 machine.LineOutput += debugger.GotOutput;
 
+            if (cancellationToken.CanBeCanceled)
+                debugger = new CancellableDebugger(debugger, cancellationToken);
+
             var instance = script.CreateInstance(machine, debugger != null);
             instance.Debugger = debugger;
 
-            return await Run(instance, script, machine, cancellationToken);
+            return await Run(instance, script, machine);
         }
 
-        internal async Task<CaseResult> Run(IScriptInstance instance, Script script, TestingMachine machine, CancellationToken cancellationToken = default)
+        internal async Task<CaseResult> Run(IScriptInstance instance, Script script, TestingMachine machine)
         {
             int stepsRan = 0;
 
