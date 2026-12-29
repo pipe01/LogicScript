@@ -151,6 +151,47 @@ namespace LogicScript.Tests
         }
 
         [Test]
+        public void GetInputAfterVector()
+        {
+            var machine = new DummyMachine([true, false, false, false, false, false, false, true, true]);
+
+            Run(@"
+            input'2 a[3]
+            input'3 b
+
+            startup
+                @print a[0]
+                @print b
+            end
+            ", machine, optimizations: Optimizations);
+
+            machine.AssertPrinted("1", "6");
+        }
+
+        [Test]
+        public void PortsAfterVectorsDoNotOverlap()
+        {
+            var (script, errors) = Script.Parse(@"
+            input a
+            input'2 b[3]
+            input'3 c
+            output'4 d[2]
+            output e
+            reg'4 f[2]
+            reg g
+            ");
+
+            Assert.IsEmpty(errors);
+            Assert.AreEqual(0, script!.Inputs["a"].StartIndex);
+            Assert.AreEqual(1, script.Inputs["b"].StartIndex);
+            Assert.AreEqual(7, script.Inputs["c"].StartIndex);
+            Assert.AreEqual(0, script.Outputs["d"].StartIndex);
+            Assert.AreEqual(8, script.Outputs["e"].StartIndex);
+            Assert.AreEqual(0, script.Registers["f"].StartIndex);
+            Assert.AreEqual(1, script.Registers["g"].StartIndex);
+        }
+
+        [Test]
         [TestCase("0xFFFFFFFFFFFFFFFF{0,64}", 0xFFFFFFFFFFFFFFFF)]
         [TestCase("0xFEDCBA9876543210{0,64}", 0xFEDCBA9876543210)]
         [TestCase("0xFEDCBA9876543210{<0,64}", 0xFEDCBA9876543210)]

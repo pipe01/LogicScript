@@ -209,7 +209,7 @@ namespace LogicScript.Parsing.Visitors
             }
 
             // See MachinePortInfo.StartIndex
-            int startIndex = target == MachinePorts.Register ? dic.Count : dic.Values.Sum(o => o.BitSize);
+            int startIndex = target == MachinePorts.Register ? dic.Count : dic.Values.Sum(o => o.BitSize * o.VectorLength);
 
             dic.Add(name, new MachinePortInfo(name, target, startIndex, size, length, lengthExpression, new(context.IDENT().Symbol)));
         }
