@@ -68,9 +68,9 @@ namespace LogicScript
         public IReadOnlyList<Error> Errors { get; }
 
         /// <summary>
-        /// Whether any errors were found while parsing the script. This includes warnings.
+        /// Whether any errors were found while parsing the script.
         /// </summary>
-        public bool HasErrors => Errors.Count > 0;
+        public bool HasErrors => Errors.Any(e => e.Severity == Severity.Error);
 
         private record CompilationOptions(bool Debug, Optimizations Optimizations);
         private readonly Dictionary<CompilationOptions, ICompiledScript> Compiled = new();
