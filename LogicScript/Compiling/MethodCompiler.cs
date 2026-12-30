@@ -886,10 +886,10 @@ namespace LogicScript.Compiling
                 switch (wanted)
                 {
                     case Integer.Int:
-                        Emitter.Convert<int>();
+                        Emitter.Convert<uint>();
                         break;
                     case Integer.Long:
-                        Emitter.Convert<long>();
+                        Emitter.Convert<ulong>();
                         break;
                     default:
                         throw new ArgumentException(null, nameof(wanted));

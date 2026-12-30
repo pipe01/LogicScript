@@ -29,12 +29,13 @@ namespace LogicScript.Parsing.Structures.Expressions
         {
             BinaryOperator.And or
             BinaryOperator.Or or
-            BinaryOperator.Xor or
+            BinaryOperator.Xor => Left.ResultType == Integer.Long || Right.ResultType == Integer.Long ? Integer.Long : Integer.Int,
+
             BinaryOperator.Add or
-            BinaryOperator.Subtract or
             BinaryOperator.Multiply or
+            BinaryOperator.Subtract or
             BinaryOperator.Divide or
-            BinaryOperator.Modulus => Left.ResultType == Integer.Long || Right.ResultType == Integer.Long ? Integer.Long : Integer.Int,
+            BinaryOperator.Modulus or
             BinaryOperator.Power => BitSize.ToIntegerSize(),
 
             BinaryOperator.ShiftLeft => BitSize.ToIntegerSize(), // Shifting left over the 32-bit boundary produces a 64-bit number
