@@ -29,7 +29,7 @@ namespace LogicScript.Parsing.Structures.Expressions
         {
             BinaryOperator.And or
             BinaryOperator.Or or
-            BinaryOperator.Xor => Left.ResultType == Integer.Long || Right.ResultType == Integer.Long ? Integer.Long : Integer.Int,
+            BinaryOperator.Xor => Left.ResultType.Largest(Right.ResultType),
 
             BinaryOperator.Add or
             BinaryOperator.Multiply or

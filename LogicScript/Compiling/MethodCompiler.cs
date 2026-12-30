@@ -646,14 +646,35 @@ namespace LogicScript.Compiling
 
         private Integer Compile(BinaryOperatorExpression expr)
         {
+            Integer leftType, rightType;
+
             switch (expr.Operator)
             {
+                case BinaryOperator.EqualsCompare or BinaryOperator.NotEqualsCompare or BinaryOperator.Greater or BinaryOperator.Lesser:
+                    var largest = expr.Left.ResultType.Largest(expr.Right.ResultType);
+
+                    leftType = Compile(expr.Left);
+                    Coerce(leftType, largest);
+
+                    rightType = Compile(expr.Right);
+                    Coerce(rightType, largest);
+
+                    _ = expr.Operator switch
+                    {
+                        BinaryOperator.EqualsCompare => Emitter.CompareEqual(),
+                        BinaryOperator.NotEqualsCompare => Emitter.CompareEqual().LoadConstant(0).CompareEqual(),
+                        BinaryOperator.Greater => Emitter.UnsignedCompareGreaterThan(),
+                        BinaryOperator.Lesser => Emitter.UnsignedCompareLessThan(),
+                        _ => throw new NotImplementedException()
+                    };
+                    break;
+
                 case BinaryOperator.And or BinaryOperator.Or or BinaryOperator.Xor or BinaryOperator.Add or BinaryOperator.Subtract or BinaryOperator.Multiply
-                    or BinaryOperator.Divide or BinaryOperator.Modulus or BinaryOperator.EqualsCompare or BinaryOperator.NotEqualsCompare or BinaryOperator.Greater or BinaryOperator.Lesser:
-                    var leftType = Compile(expr.Left);
+                    or BinaryOperator.Divide or BinaryOperator.Modulus:
+                    leftType = Compile(expr.Left);
                     Coerce(leftType, expr.ResultType);
 
-                    var rightType = Compile(expr.Right);
+                    rightType = Compile(expr.Right);
                     Coerce(rightType, expr.ResultType);
 
                     _ = expr.Operator switch
@@ -666,10 +687,6 @@ namespace LogicScript.Compiling
                         BinaryOperator.Multiply => Emitter.Multiply(),
                         BinaryOperator.Divide => Emitter.UnsignedDivide(),
                         BinaryOperator.Modulus => Emitter.Remainder(),
-                        BinaryOperator.EqualsCompare => Emitter.CompareEqual(),
-                        BinaryOperator.NotEqualsCompare => Emitter.CompareEqual().LoadConstant(0).CompareEqual(),
-                        BinaryOperator.Greater => Emitter.UnsignedCompareGreaterThan(),
-                        BinaryOperator.Lesser => Emitter.UnsignedCompareLessThan(),
                         _ => throw new NotImplementedException()
                     };
                     break;
