@@ -686,7 +686,7 @@ namespace LogicScript.Compiling
                         BinaryOperator.Subtract => Emitter.Subtract(),
                         BinaryOperator.Multiply => Emitter.Multiply(),
                         BinaryOperator.Divide => Emitter.UnsignedDivide(),
-                        BinaryOperator.Modulus => Emitter.Remainder(),
+                        BinaryOperator.Modulus => Emitter.UnsignedRemainder(),
                         _ => throw new NotImplementedException()
                     };
                     break;
