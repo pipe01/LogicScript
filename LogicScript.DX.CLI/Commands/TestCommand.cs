@@ -1,4 +1,5 @@
 using LogicScript.DX.DAP;
+using LogicScript.Parsing;
 using LogicScript.Testing;
 
 namespace LogicScript.DX.CLI.Commands
@@ -42,7 +43,7 @@ namespace LogicScript.DX.CLI.Commands
         private async Task RunFileAsync(string scriptPath, ITestLogger logger, LogicScriptDebugger? debugger)
         {
             var (script, errors) = Script.Parse(File.ReadAllText(scriptPath), scriptPath);
-            if (errors != null && errors.Count > 0)
+            if (errors != null && errors.Any(e => e.Severity == Severity.Error))
             {
                 logger.LogParseErrors(scriptPath, errors);
                 return;
