@@ -545,7 +545,7 @@ namespace LogicScript.Compiling
         private Integer Compile(Expression expr)
         {
             if (expr.IsConstant && Optimizations.HasFlag(Optimizations.ConstantFolding))
-                return EmitConstant(expr.GetValue());
+                return EmitConstant(expr.GetValue(), expr.ResultType);
 
             return expr switch
             {
