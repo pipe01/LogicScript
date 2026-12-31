@@ -100,7 +100,7 @@ namespace LogicScript.Parsing.Visitors
                 // once the loop variable reaches its maximum value, which is one less than "to".
 
                 var toValue = to.GetValue();
-                toSize = new BitsValue(toValue.Number - 1).Length;
+                toSize = toValue == 0 ? 0 : new BitsValue(toValue.Number - 1).Length;
             }
             else
             {
