@@ -339,7 +339,6 @@ namespace LogicScript.Compiling
             EmitConstant(1);
             Emitter.Add();
             StoreLocal(stmt.Variable);
-            DebugEmitSetLocal(stmt.Variable);
 
             Emitter.MarkLabel(head);
             LoadLocal(stmt.Variable);
@@ -506,9 +505,6 @@ namespace LogicScript.Compiling
 
                         Compile(stmt.Value);
                         StoreLocal(local.LocalInfo);
-
-                        DebugEmitSetLocal(local.LocalInfo);
-
                         return Result.Empty;
                     }
             }
@@ -523,9 +519,6 @@ namespace LogicScript.Compiling
 
             Compile(stmt.Initializer);
             StoreLocal(stmt.Local);
-
-            DebugEmitSetLocal(stmt.Local);
-
             return Result.Empty;
         }
 
@@ -888,6 +881,7 @@ namespace LogicScript.Compiling
                 if (scope.Locals.TryGetValue(info, out var local))
                 {
                     Emitter.StoreLocal(local);
+                    DebugEmitSetLocal(info);
                     return;
                 }
             }
@@ -896,6 +890,7 @@ namespace LogicScript.Compiling
             if (argIndex >= 0)
             {
                 Emitter.StoreArgument((ushort)argIndex);
+                DebugEmitSetLocal(info);
                 return;
             }
 
