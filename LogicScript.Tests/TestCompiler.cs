@@ -111,6 +111,22 @@ namespace LogicScript.Tests
 
             machine.AssertPrinted("123");
         }
+
+        [Test]
+        public void ForLoopWithLongVariable()
+        {
+            Run(@"
+            startup
+                local $j'64 = 0
+                for $i from 0x1_0000_0000 - 10 to 0x1_0000_0000
+                    $j = $i
+                end
+                @print $j
+            end
+            ", out var machine, optimizations: Optimizations);
+
+            machine.AssertPrinted("4294967295");
+        }
     }
 
     internal class TestConstantFolding : BaseTest

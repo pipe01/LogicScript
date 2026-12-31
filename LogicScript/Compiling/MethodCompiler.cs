@@ -316,12 +316,10 @@ namespace LogicScript.Compiling
 
         private Result Compile(ForStatement stmt)
         {
-            //TODO: optimize: compute 'to' once on loop enter and don't recompute on each iteration
-
             if (stmt.From != null)
-                Compile(stmt.From);
+                Coerce(Compile(stmt.From), stmt.Variable.IntegerSize);
             else
-                EmitConstant(0);
+                EmitConstant(0, stmt.Variable.IntegerSize);
             StoreLocal(stmt.Variable);
 
             var body = Emitter.DefineLabel();
@@ -336,14 +334,15 @@ namespace LogicScript.Compiling
             LoopBreaks.Remove(stmt.ID);
 
             LoadLocal(stmt.Variable);
-            EmitConstant(1);
+            EmitConstant(1, stmt.Variable.IntegerSize);
             Emitter.Add();
             StoreLocal(stmt.Variable);
 
             Emitter.MarkLabel(head);
+            var toType = Compile(stmt.To);
             LoadLocal(stmt.Variable);
-            Compile(stmt.To);
-            Emitter.BranchIfLess(body);
+            Coerce(stmt.Variable.IntegerSize, toType);
+            Emitter.BranchIfGreater(body);
 
             Emitter.MarkLabel(afterLoop);
 
@@ -502,8 +501,7 @@ namespace LogicScript.Compiling
 
                 case LocalReference local:
                     {
-
-                        Compile(stmt.Value);
+                        Coerce(Compile(stmt.Value), local.LocalInfo.IntegerSize);
                         StoreLocal(local.LocalInfo);
                         return Result.Empty;
                     }
@@ -517,7 +515,7 @@ namespace LogicScript.Compiling
             if (stmt.Initializer is null)
                 return Result.Empty;
 
-            Compile(stmt.Initializer);
+            Coerce(Compile(stmt.Initializer), stmt.Local.IntegerSize);
             StoreLocal(stmt.Local);
             return Result.Empty;
         }
@@ -543,7 +541,7 @@ namespace LogicScript.Compiling
             return expr switch
             {
                 BinaryOperatorExpression b => Compile(b),
-                NumberLiteralExpression n => EmitConstant(n.Value),
+                NumberLiteralExpression n => EmitConstant(n.Value, n.ResultType),
                 ReferenceExpression r => Compile(r),
                 SliceExpression s => Compile(s),
                 TernaryOperatorExpression t => Compile(t),
