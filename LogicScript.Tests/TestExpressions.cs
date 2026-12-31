@@ -8,13 +8,15 @@ namespace LogicScript.Tests
     [TestFixture(Optimizations.None)]
     internal class TestExpressions(Optimizations Optimizations) : BaseTest
     {
+        private readonly TestRunOptions RunOptions = new(Optimizations: Optimizations);
+
         private void AssertExpression(string expr, ulong value)
         {
             Run($@"
             startup
                 @print {expr}
             end
-            ", out var machine, optimizations: Optimizations);
+            ", out var machine, RunOptions);
 
             Assert.AreEqual(machine.Printed.Count, 1);
             Assert.AreEqual(value.ToString(), machine.Printed[0].Trim());
@@ -78,7 +80,7 @@ namespace LogicScript.Tests
             startup
                 @print a + b
             end
-            ", machine, optimizations: Optimizations);
+            ", machine, RunOptions);
 
             machine.AssertPrinted("3");
         }
@@ -93,7 +95,7 @@ namespace LogicScript.Tests
             startup
                 @print a + b
             end
-            ", out var machine, [1, 0, 0, 0, 2, 0, 0, 0], optimizations: Optimizations);
+            ", out var machine, RunOptions with { Registers = [1, 0, 0, 0, 2, 0, 0, 0] });
 
             machine.AssertPrinted("3");
         }
@@ -145,7 +147,7 @@ namespace LogicScript.Tests
             startup
                 @print a[1]
             end
-            ", machine, optimizations: Optimizations);
+            ", machine, RunOptions);
 
             machine.AssertPrinted("3");
         }
@@ -163,7 +165,7 @@ namespace LogicScript.Tests
                 @print a[0]
                 @print b
             end
-            ", machine, optimizations: Optimizations);
+            ", machine, RunOptions);
 
             machine.AssertPrinted("1", "6");
         }
@@ -210,7 +212,7 @@ namespace LogicScript.Tests
             startup
                 @print 0xFFFFFFFFFFFFFFFF
             end
-            ", out var machine, optimizations: Optimizations);
+            ", out var machine, RunOptions);
 
             machine.AssertPrinted("18446744073709551615");
         }

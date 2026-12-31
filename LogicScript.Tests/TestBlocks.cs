@@ -23,7 +23,7 @@ startup
     local $b = 321
     @print ""multiple: $a hello $b bye""
 end
-", out var machine);
+", out var machine, new());
 
             machine.AssertPrinted("plain", "10", "dec: 10 m", "bin: 1010 m", "hex: A m", "multiple: 10 hello 321 bye");
         }
@@ -36,7 +36,7 @@ end
                 Blocks = {
                     new StartupBlock(default, new PrintTaskStatement(default, "yes")),
                 }
-            }, out var machine, runStartup: true);
+            }, out var machine, new(RunStartup: true));
 
             machine.AssertPrinted("yes");
         }
@@ -49,7 +49,7 @@ end
                 Blocks = {
                     new StartupBlock(default, new PrintTaskStatement(default, "yes")),
                 }
-            }, out var machine, runStartup: false);
+            }, out var machine, new(RunStartup: false));
 
             machine.AssertPrinted();
         }
