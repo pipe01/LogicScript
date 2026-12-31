@@ -579,10 +579,10 @@ namespace LogicScript.Compiling
 
             Compile(expr.Condition);
             Emitter.BranchIfFalse(ifFalse);
-            Compile(expr.IfTrue);
+            Coerce(Compile(expr.IfTrue), expr.ResultType);
             Emitter.Branch(end);
             Emitter.MarkLabel(ifFalse);
-            Compile(expr.IfFalse);
+            Coerce(Compile(expr.IfFalse), expr.ResultType);
             Emitter.MarkLabel(end);
 
             return expr.ResultType;
