@@ -710,29 +710,27 @@ namespace LogicScript.Compiling
 
                         var end = Emitter.DefineLabel();
                         var shortcut = Emitter.DefineLabel();
-                        var ifFalse = Emitter.DefineLabel();
 
-                        Compile(expr.Left);
-                        if (isAnd)
-                            Emitter.BranchIfFalse(shortcut);
-                        else
-                            Emitter.BranchIfTrue(shortcut);
+                        CompileOperand(expr.Left);
+                        CompileOperand(expr.Right);
 
-                        Compile(expr.Right);
-                        Emitter.BranchIfFalse(ifFalse);
-
-                        Emitter.LoadConstant(1);
+                        // No short-circuit happened
+                        EmitConstant(isAnd ? 1 : 0, expr.ResultType);
                         Emitter.Branch(end);
 
                         Emitter.MarkLabel(shortcut);
                         EmitConstant(isAnd ? 0 : 1, expr.ResultType);
-                        Emitter.Branch(end);
-
-                        Emitter.MarkLabel(ifFalse);
-                        EmitConstant(0, expr.ResultType);
-                        Emitter.Branch(end);
 
                         Emitter.MarkLabel(end);
+
+                        void CompileOperand(Expression operand)
+                        {
+                            Compile(operand);
+                            if (isAnd)
+                                Emitter.BranchIfFalse(shortcut);
+                            else
+                                Emitter.BranchIfTrue(shortcut);
+                        }
                     }
                     break;
 
